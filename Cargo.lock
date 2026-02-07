@@ -3439,6 +3439,7 @@ dependencies = [
  "alloy-primitives",
  "alloy-rlp",
  "alloy-trie 0.9.3",
+ "itertools 0.14.0",
  "mpt",
  "reth-errors",
  "reth-revm",

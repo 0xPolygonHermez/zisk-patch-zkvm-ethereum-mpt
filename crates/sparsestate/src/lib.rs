@@ -25,6 +25,7 @@ use alloy_primitives::{
     map::{B256Map, hash_map::Entry},
 };
 use alloy_trie::{EMPTY_ROOT_HASH, TrieAccount};
+use itertools::Itertools;
 use mpt::CachedTrie;
 use reth_errors::ProviderError;
 use reth_revm::state::Bytecode;
@@ -197,8 +198,9 @@ impl StatelessTrie for SparseState {
         state: HashedPostState,
     ) -> Result<B256, StatelessValidationError> {
         let mut removed_accounts = Vec::new();
-        for (hashed_address, account) in state.accounts {
-            // nonexisting accounts must be removed from the state
+        for (hashed_address, account) in
+            state.accounts.into_iter().sorted_unstable_by_key(|(addr, _)| *addr) {
+              // nonexisting accounts must be removed from the state
             let Some(account) = account else {
                 removed_accounts.push(hashed_address);
                 continue;
