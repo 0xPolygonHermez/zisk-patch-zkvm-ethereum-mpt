@@ -19,6 +19,7 @@ extern crate alloc;
 
 use alloc::vec::Vec;
 use core::{cell::RefCell, marker::PhantomData};
+use itertools::Itertools;
 
 use alloy_primitives::{
     Address, B256, Bytes, KECCAK256_EMPTY, U256, keccak256,
@@ -197,7 +198,7 @@ impl StatelessTrie for SparseState {
         state: HashedPostState,
     ) -> Result<B256, StatelessValidationError> {
         let mut removed_accounts = Vec::new();
-        for (hashed_address, account) in state.accounts {
+        for (hashed_address, account) in state.accounts.into_iter().sorted_unstable_by_key(|(addr, _)| *addr) {
             // nonexisting accounts must be removed from the state
             let Some(account) = account else {
                 removed_accounts.push(hashed_address);

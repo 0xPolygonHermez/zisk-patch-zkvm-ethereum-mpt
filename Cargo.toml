@@ -102,6 +102,7 @@ alloy-primitives = { version = "1.5", default-features = false }
 alloy-trie = { version = "0.9", default-features = false }
 alloy-rlp = { version = "0.3", default-features = false }
 alloy-consensus = { version = "1.5", default-features = false }
+itertools = { version = "0.14", default-features = false }
 stateless = { git = "https://github.com/paradigmxyz/stateless", rev = "68cd8e73682d21fed69670fc7eabe25e55c5cdbe", default-features = false }
 revm-bytecode = { version = "8.0.0", default-features = false }
 reth-evm-ethereum = { git = "https://github.com/paradigmxyz/reth", tag = "v1.11.0" }

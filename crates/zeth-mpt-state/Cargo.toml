@@ -9,6 +9,7 @@ license.workspace = true
 alloy-primitives.workspace = true
 alloy-trie.workspace = true
 alloy-rlp.workspace = true
+itertools.workspace = true
 stateless.workspace = true
 revm-bytecode.workspace = true
 reth-trie-common.workspace = true

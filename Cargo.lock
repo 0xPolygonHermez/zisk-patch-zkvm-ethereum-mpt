@@ -4933,6 +4933,7 @@ dependencies = [
  "alloy-primitives",
  "alloy-rlp",
  "alloy-trie 0.9.4",
+ "itertools 0.14.0",
  "reth-trie-common",
  "revm-bytecode",
  "stateless",
